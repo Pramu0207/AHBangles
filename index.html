@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jnana Sagara International School • Nurturing Wisdom, Inspiring Excellence</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              800: '#133b70',
+              900: '#0b2545',
+              950: '#06172e'
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- =========================================================================
+       TOP ANNOUNCEMENT & TICKER BAR
+       ========================================================================= -->
+  <div class="announcement-bar bg-slate-950 text-white text-xs border-b border-slate-800 py-2 px-4 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-slate-950 uppercase tracking-wider animate-pulse">Admissions 2026-27</span>
+        <span class="text-slate-300">Registrations Open for Pre-KG to Grade XI • Entrance Assessment Phase I</span>
+      </div>
+      <div class="flex items-center gap-6 text-slate-300">
+        <div class="hidden sm:flex items-center gap-4">
+          <a href="tel:+918028461199" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+            <span>📞</span> +91 80 2846 1199
+          </a>
+          <a href="mailto:info@jnanasagara.edu.in" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+            <span>✉️</span> admissions@jnanasagara.edu.in
+          </a>
+        </div>
+        <button data-action="open-portal" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
+          <span>⚡ School ERP Portal</span> →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       GLOBAL MAIN HEADER & NAVIGATION BAR
+       ========================================================================= -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-white/10 text-white transition-all duration-300 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- School Crest & Logo -->
+        <a href="#" data-action="open-public" class="flex items-center gap-3.5 group">
+          <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-lg group-hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-slate-950 rounded-2xl flex flex-col items-center justify-center p-1">
+              <span class="font-crest font-black text-xl sm:text-2xl text-amber-400 leading-none">JS</span>
+              <span class="text-[7px] text-amber-200 tracking-widest font-mono uppercase">EST. 1998</span>
+            </div>
+          </div>
+          <div>
+            <div class="font-crest font-black text-lg sm:text-xl lg:text-2xl tracking-wide uppercase text-white leading-tight flex items-center gap-2">
+              Jnana Sagara
+              <span class="text-amber-400 text-xs font-mono font-bold px-2 py-0.5 rounded bg-white/10 hidden sm:inline-block">CBSE</span>
+            </div>
+            <p class="text-[10px] sm:text-xs text-amber-300/90 font-medium tracking-wide">
+              International Public School • <span class="font-serif italic text-white/80">Jnanam Paramam Balam</span>
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-200">
+          <a href="#about" class="hover:text-amber-400 transition-colors">About Us</a>
+          <a href="#academics" class="hover:text-amber-400 transition-colors">Academics</a>
+          <a href="#admissions" class="hover:text-amber-400 transition-colors">Admissions</a>
+          <a href="#sports" class="hover:text-amber-400 transition-colors">Sports</a>
+          <a href="#cultural" class="hover:text-amber-400 transition-colors">Cultural & Events</a>
+          <a href="#gallery" class="hover:text-amber-400 transition-colors">Gallery</a>
+          <a href="#circulars" class="hover:text-amber-400 transition-colors">Circulars</a>
+          <a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Side CTA: Portal Switcher -->
+        <div class="flex items-center gap-3">
+          <button data-action="open-portal" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 flex items-center gap-2 transition-all transform hover:-translate-y-0.5">
+            <span>🎓 School ERP Portal</span>
+          </button>
+          
+          <button id="mobile-menu-toggle" class="xl:hidden p-2 rounded-lg bg-white/10 text-white hover:bg-white/20">
+            <span class="text-xl">☰</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu-dropdown" class="hidden xl:hidden bg-slate-900 border-t border-slate-800 px-6 py-4 space-y-3 text-sm font-medium">
+      <a href="#about" class="block text-slate-200 hover:text-amber-400">About Us</a>
+      <a href="#academics" class="block text-slate-200 hover:text-amber-400">Academics</a>
+      <a href="#admissions" class="block text-slate-200 hover:text-amber-400">Admissions 2026-27</a>
+      <a href="#sports" class="block text-slate-200 hover:text-amber-400">Sports & Athletics</a>
+      <a href="#cultural" class="block text-slate-200 hover:text-amber-400">Cultural & Annual Day</a>
+      <a href="#gallery" class="block text-slate-200 hover:text-amber-400">Campus Gallery</a>
+      <a href="#circulars" class="block text-slate-200 hover:text-amber-400">Circulars & Notices</a>
+      <a href="#contact" class="block text-slate-200 hover:text-amber-400">Contact & Location</a>
+      <div class="pt-3 border-t border-slate-800">
+        <button data-action="open-portal" class="w-full py-2.5 text-center bg-amber-500 text-slate-950 font-bold rounded-xl text-xs">
+          Open School ERP Management System
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       VIEW 1: PUBLIC SCHOOL WEBSITE (Front-facing presentation)
+       ========================================================================= -->
+  <div id="view-public-website" class="space-y-24">
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[680px] lg:min-h-[750px] flex items-center justify-center overflow-hidden">
+      <!-- Background Image with Overlay -->
+      <div class="absolute inset-0 z-0">
+        <img 
+          src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?w=1920&auto=format&fit=crop&q=80" 
+          alt="Jnana Sagara School Campus" 
+          class="w-full h-full object-cover object-center filter brightness-90"
+        />
+        <div class="absolute inset-0 hero-overlay"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white">
+        <!-- Floating Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 text-xs sm:text-sm font-semibold mb-6 shadow-inner animate-bounce">
+          <span>✨</span> Empowering 2,450+ Leaders Since 1998 • CBSE Affiliation No: 1930482
+        </div>
+
+        <h1 class="font-crest text-3xl sm:text-5xl lg:text-6xl font-black tracking-wide leading-tight uppercase max-w-4xl mx-auto">
+          Nurturing Wisdom, <br/>
+          <span class="gold-text-gradient">Inspiring Excellence</span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-xl text-slate-200 max-w-3xl mx-auto font-normal leading-relaxed">
+          Welcome to <strong class="text-white">Jnana Sagara International School</strong>, where global curriculum, holistic character building, robotics innovation, and championship sports forge the thinkers of tomorrow.
+        </p>
+
+        <!-- Action CTAs -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a href="#admissions" class="px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/25 transition-all transform hover:-translate-y-1">
+            Apply for Admission 2026-27 →
+          </a>
+          <button data-action="open-portal" class="px-8 py-4 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+            <span>📊 Live School Portal (ERP)</span>
+          </button>
+          <a href="#virtual-tour" class="px-6 py-4 rounded-xl bg-transparent hover:bg-white/10 text-slate-300 hover:text-white font-semibold text-sm transition-all">
+            Explore Campus Tour ↓
+          </a>
+        </div>
+
+        <!-- Key Achievements Badges Grid -->
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10">
+            <span class="font-crest text-2xl sm:text-3xl font-black text-amber-400 block">100%</span>
+            <span class="text-xs text-slate-300 font-medium">CBSE Board Pass Record</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10">
+            <span class="font-crest text-2xl sm:text-3xl font-black text-amber-400 block">25+ Acres</span>
+            <span class="text-xs text-slate-300 font-medium">Lush Green Smart Campus</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10">
+            <span class="font-crest text-2xl sm:text-3xl font-black text-amber-400 block">1:18</span>
+            <span class="text-xs text-slate-300 font-medium">Teacher to Student Ratio</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10">
+            <span class="font-crest text-2xl sm:text-3xl font-black text-amber-400 block">185+</span>
+            <span class="text-xs text-slate-300 font-medium">State & National Trophies</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: ABOUT US & LEADERSHIP -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Image & Crest Showcase -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+            <img 
+              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80" 
+              alt="Students in classroom" 
+              class="w-full h-[450px] object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 text-white">
+              <span class="text-xs uppercase font-mono tracking-widest text-amber-400 font-bold block">The Jnana Sagara Legacy</span>
+              <p class="text-base font-bold">28 Years of Building Character, Culture, and Academic Distinction</p>
+            </div>
+          </div>
+          
+          <!-- Floating Experience Badge -->
+          <div class="absolute -bottom-6 -right-6 p-4 rounded-2xl bg-slate-900 text-white border-2 border-amber-400 shadow-xl hidden sm:block">
+            <span class="font-crest text-3xl font-black text-amber-400 block">28+</span>
+            <span class="text-xs text-slate-300 font-medium">Glorious Years of Excellence</span>
+          </div>
+        </div>
+
+        <!-- Text Description -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-blue-900 text-xs font-bold uppercase tracking-wider">
+            🏛️ Welcome to Jnana Sagara
+          </div>
+          <h2 class="font-crest text-3xl sm:text-4xl font-extrabold text-slate-950 leading-tight">
+            Cultivating Intellectual Brilliance with <span class="text-blue-900">Rooted Indian Values</span>
+          </h2>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Jnana Sagara International School was founded on the bedrock philosophy that education transcends mere textbook memorization. In an era of rapid technological acceleration, we instill deep-rooted critical reasoning, ethical empathy, and artistic expression.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+              <h4 class="font-bold text-slate-900 text-base mb-1">🎯 Our Vision</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                To evolve enlightened global citizens who synthesize traditional wisdom with cutting-edge scientific inquiries.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
+              <h4 class="font-bold text-slate-900 text-base mb-1">🌿 Our Mission</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                To deliver child-centric, research-oriented experiential learning that sharpens mind, heart, and physical fortitude.
+              </p>
+            </div>
+          </div>
+
+          <!-- Principal's Quote Box -->
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-blue-950 to-slate-900 text-white shadow-lg relative overflow-hidden">
+            <div class="relative z-10 flex items-start gap-4">
+              <img 
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80" 
+                alt="Principal" 
+                class="w-14 h-14 rounded-full object-cover border-2 border-amber-400 shrink-0"
+              />
+              <div>
+                <p class="text-xs sm:text-sm italic text-slate-200 leading-relaxed">
+                  "At Jnana Sagara, every child enters with infinite promise. Our duty is not to fill an empty vessel, but to ignite a vibrant flame that illuminates humanity."
+                </p>
+                <div class="mt-2 text-xs">
+                  <span class="font-bold text-amber-400">Dr. Radhika Sundaram</span> 
+                  <span class="text-slate-400">— Principal, M.Sc., M.Ed., Ph.D.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: ACADEMICS & CURRICULUM -->
+    <section id="academics" class="bg-slate-100/70 py-20 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-bold text-blue-900 tracking-widest uppercase bg-blue-100 px-3 py-1 rounded-full">Academic Architecture</span>
+          <h2 class="font-crest text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3">
+            Holistic Learning from Kindergarten to Senior Secondary
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-3">
+            Affiliated to the Central Board of Secondary Education (CBSE), New Delhi, our pedagogy adheres strictly to the National Education Policy (NEP 2020).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs card-hover-effect">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl mb-4 font-bold">
+              🧸
+            </div>
+            <h3 class="font-bold text-slate-950 text-lg mb-2">Pre-Primary Wing</h3>
+            <p class="text-xs text-slate-500 font-mono mb-3">Pre-KG • LKG • UKG (Ages 3-5)</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Montessori-inspired play-way learning, fine-motor skill stimulation, sensorial discovery, storytelling, and early phonetics mastery.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs card-hover-effect">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-xl mb-4 font-bold">
+              📚
+            </div>
+            <h3 class="font-bold text-slate-950 text-lg mb-2">Primary School</h3>
+            <p class="text-xs text-slate-500 font-mono mb-3">Grades 1 to 5 (Ages 6-10)</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Inquiry-based foundational numeracy and literacy, integrated environmental sciences, creative arts, and language immersion.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs card-hover-effect">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl mb-4 font-bold">
+              🔬
+            </div>
+            <h3 class="font-bold text-slate-950 text-lg mb-2">Middle School</h3>
+            <p class="text-xs text-slate-500 font-mono mb-3">Grades 6 to 8 (Ages 11-13)</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Hands-on experimental science labs, algebraic logic, social sciences field studies, third language options, and coding bootcamps.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs card-hover-effect">
+            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-xl mb-4 font-bold">
+              🚀
+            </div>
+            <h3 class="font-bold text-slate-950 text-lg mb-2">Secondary & +2 Wing</h3>
+            <p class="text-xs text-slate-500 font-mono mb-3">Grades 9 to 12 (Board Prep)</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Rigorous CBSE Board coaching with specialized streams in Science (PCMB/PCMC) and Commerce, integrated with JEE/NEET/CUET foundation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Lab & STEM Callout Banner -->
+        <div class="mt-12 p-8 rounded-3xl bg-slate-900 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="text-xs text-amber-400 font-mono font-bold uppercase tracking-wider">State of the Art Facilities</span>
+            <h3 class="font-crest text-2xl font-bold mt-1">Robotics, Artificial Intelligence & 3D Prototyping Labs</h3>
+            <p class="text-slate-300 text-xs sm:text-sm mt-2 max-w-2xl">
+              Equipped with Arduino microcontrollers, Raspberry Pi workstations, 3D printers, and sensor arrays for student research and patent filing.
+            </p>
+          </div>
+          <button data-action="open-portal" class="shrink-0 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all">
+            View Academic ERP Records →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: ADMISSIONS 2026-2027 (Detailed Process + Online Application Form) -->
+    <section id="admissions" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-amber-600 tracking-widest uppercase bg-amber-100 px-3 py-1 rounded-full">Admissions 2026 - 2027</span>
+        <h2 class="font-crest text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3">
+          Join the Jnana Sagara Family
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          Step into a vibrant learning ecosystem. Transparent admissions process, age criteria, and streamlined online registration.
+        </p>
+      </div>
+
+      <!-- Admission 4-Steps Flowchart -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs relative">
+          <span class="font-crest text-3xl font-black text-blue-900/20 absolute top-4 right-4">01</span>
+          <h4 class="font-bold text-slate-900 text-base mb-1">Online Registration</h4>
+          <p class="text-xs text-slate-600">Fill the digital application below with candidate and parent information.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs relative">
+          <span class="font-crest text-3xl font-black text-blue-900/20 absolute top-4 right-4">02</span>
+          <h4 class="font-bold text-slate-900 text-base mb-1">Campus Interaction</h4>
+          <p class="text-xs text-slate-600">Informal interaction for Pre-Primary or diagnostic readiness assessment for Grade 1-11.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs relative">
+          <span class="font-crest text-3xl font-black text-blue-900/20 absolute top-4 right-4">03</span>
+          <h4 class="font-bold text-slate-900 text-base mb-1">Document Verification</h4>
+          <p class="text-xs text-slate-600">Submission of Birth Certificate, Transfer Certificate, and previous academic scorecards.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs relative">
+          <span class="font-crest text-3xl font-black text-blue-900/20 absolute top-4 right-4">04</span>
+          <h4 class="font-bold text-slate-900 text-base mb-1">Enrollment & Welcome</h4>
+          <p class="text-xs text-slate-600">Fee payment confirmation, issuance of Student ID, uniform kit, and orientation.</p>
+        </div>
+      </div>
+
+      <!-- Two Column: Fee Structure & Age Criteria vs Interactive Online Application Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left: Criteria & Fee Structure -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Fee Schedule Card -->
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 text-lg mb-4 flex items-center justify-between">
+              <span>💳 Annual Fee Breakdown (2026-27)</span>
+              <span class="text-xs text-emerald-700 bg-emerald-50 font-bold px-2.5 py-1 rounded border border-emerald-200">Transparent</span>
+            </h3>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-slate-800 block">Pre-Primary (Pre-KG to UKG)</span>
+                  <span class="text-slate-500 text-[11px]">Tuition + Activity + Kit</span>
+                </div>
+                <span class="font-mono font-extrabold text-blue-900 text-sm">₹ 78,000 / yr</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-slate-800 block">Primary (Grade 1 to 5)</span>
+                  <span class="text-slate-500 text-[11px]">Tuition + STEM Labs + Sports</span>
+                </div>
+                <span class="font-mono font-extrabold text-blue-900 text-sm">₹ 95,000 / yr</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-slate-800 block">Middle School (Grade 6 to 8)</span>
+                  <span class="text-slate-500 text-[11px]">Science Labs + Coding + Athletics</span>
+                </div>
+                <span class="font-mono font-extrabold text-blue-900 text-sm">₹ 1,12,000 / yr</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-slate-800 block">Secondary (Grade 9 & 10)</span>
+                  <span class="text-slate-500 text-[11px]">CBSE Board Prep + Advanced Labs</span>
+                </div>
+                <span class="font-mono font-extrabold text-blue-900 text-sm">₹ 1,28,000 / yr</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-slate-800 block">Senior Secondary (Grade 11 & 12)</span>
+                  <span class="text-slate-500 text-[11px]">Science / Commerce Integrated</span>
+                </div>
+                <span class="font-mono font-extrabold text-blue-900 text-sm">₹ 1,46,000 / yr</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-3 italic">* Fees payable in 3 flexible term installments. Transport optional.</p>
+          </div>
+
+          <!-- Document Checklist -->
+          <div class="p-6 rounded-2xl bg-blue-50/60 border border-blue-100 text-xs">
+            <h4 class="font-bold text-blue-950 text-sm mb-2">📋 Mandatory Documents Checklist</h4>
+            <ul class="space-y-1.5 text-slate-700">
+              <li>✓ Original Birth Certificate (Issued by Municipal Corp)</li>
+              <li>✓ Transfer Certificate (TC) from previous recognized school</li>
+              <li>✓ Previous year's official Marks Card / Progress Report</li>
+              <li>✓ Candidate & Parent Aadhaar Card copy</li>
+              <li>✓ 6 recent passport size student photographs</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Online Admission Application Form -->
+        <div class="lg:col-span-7">
+          <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-md relative">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+              <span class="text-xs font-bold text-blue-900 uppercase tracking-widest font-mono">Admission Portal</span>
+              <h3 class="font-crest text-2xl font-bold text-slate-900 mt-1">Online Student Admission Application</h3>
+              <p class="text-xs text-slate-500 mt-1">Fill out the official registration form to generate your instant Application ID.</p>
+            </div>
+
+            <form id="admission-online-form" class="space-y-4">
+              <!-- Row 1: Student Name & Grade Applying For -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Student Full Name *</label>
+                  <input 
+                    type="text" 
+                    id="adm-student-name" 
+                    required 
+                    placeholder="e.g. Varun Sandeep"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Applying for Grade *</label>
+                  <select 
+                    id="adm-grade-select" 
+                    required 
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none bg-white">
+                    <option value="">Select Grade</option>
+                    <option value="Pre-KG">Pre-KG / Nursery</option>
+                    <option value="LKG">LKG</option>
+                    <option value="UKG">UKG</option>
+                    <option value="Grade 1">Grade 1</option>
+                    <option value="Grade 2">Grade 2</option>
+                    <option value="Grade 3">Grade 3</option>
+                    <option value="Grade 4">Grade 4</option>
+                    <option value="Grade 5">Grade 5</option>
+                    <option value="Grade 6">Grade 6</option>
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                    <option value="Grade 11 (Science)">Grade 11 (Science PCMB/PCMC)</option>
+                    <option value="Grade 11 (Commerce)">Grade 11 (Commerce & AI)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Row 2: DOB & Gender -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Date of Birth *</label>
+                  <input 
+                    type="date" 
+                    id="adm-dob" 
+                    required 
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none bg-white"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Gender *</label>
+                  <select 
+                    id="adm-gender" 
+                    required 
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none bg-white">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Row 3: Parent Name & Phone -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Father / Mother / Guardian Name *</label>
+                  <input 
+                    type="text" 
+                    id="adm-parent-name" 
+                    required 
+                    placeholder="e.g. Sandeep Gowda"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Primary Mobile Number (for SMS Alerts) *</label>
+                  <input 
+                    type="tel" 
+                    id="adm-phone" 
+                    required 
+                    placeholder="e.g. +91 98450 XXXXX"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <!-- Row 4: Email & Previous School -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                  <input 
+                    type="email" 
+                    id="adm-email" 
+                    placeholder="parent@example.com"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Previous School Attended</label>
+                  <input 
+                    type="text" 
+                    id="adm-prev-school" 
+                    placeholder="e.g. National Public School"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <!-- Row 5: Residential Address -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Residential Address</label>
+                <textarea 
+                  id="adm-address" 
+                  rows="2" 
+                  placeholder="Street address, Layout, City, Pincode"
+                  class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                ></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button 
+                  type="submit" 
+                  class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white font-extrabold text-sm shadow-lg shadow-blue-900/20 transition-all flex items-center justify-center gap-2">
+                  <span>Submit Online Admission Application</span> →
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SPORTS & ATHLETICS (House Standings + Facilities) -->
+    <section id="sports" class="bg-slate-100/80 py-20 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-xs font-bold text-emerald-800 tracking-widest uppercase bg-emerald-100 px-3 py-1 rounded-full">Sports & Athletics</span>
+          <h2 class="font-crest text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3">
+            Champions on the Field, Leaders in Life
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-3">
+            At Jnana Sagara, physical education is an integral pillar of mental fortitude. Our students compete and conquer at District, State, and National arenas.
+          </p>
+        </div>
+
+        <!-- 4 Houses Leaderboard Cards -->
+        <div class="mb-12">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+              <span>🏆</span> Annual House Championship Standings (Khelotsav 2026)
+            </h3>
+            <span class="text-xs font-mono text-slate-500 font-semibold">Live Points Board</span>
+          </div>
+          <div id="house-points-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Dynamic House Cards rendered by js/app.js -->
+          </div>
+        </div>
+
+        <!-- Sports Highlights Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm card-hover-effect">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&auto=format&fit=crop&q=80" alt="Basketball" class="w-full h-44 object-cover" />
+            <div class="p-5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Gold Medalists</span>
+              <h4 class="font-bold text-slate-900 text-base mt-2">Basketball Championship</h4>
+              <p class="text-xs text-slate-600 mt-1">U-16 Girls and Boys state winners with an undefeated 12-match streak.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm card-hover-effect">
+            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=500&auto=format&fit=crop&q=80" alt="Swimming" class="w-full h-44 object-cover" />
+            <div class="p-5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Olympic Pool</span>
+              <h4 class="font-bold text-slate-900 text-base mt-2">Aquatics & Swimming</h4>
+              <p class="text-xs text-slate-600 mt-1">Heated 8-lane semi-Olympic pool with certified NIS swim coaches and life-guards.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm card-hover-effect">
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500&auto=format&fit=crop&q=80" alt="Football" class="w-full h-44 object-cover" />
+            <div class="p-5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">FIFA Turf</span>
+              <h4 class="font-bold text-slate-900 text-base mt-2">Football Academy</h4>
+              <p class="text-xs text-slate-600 mt-1">Full-size floodlit artificial turf ground host to inter-school premier leagues.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm card-hover-effect">
+            <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?w=500&auto=format&fit=crop&q=80" alt="Martial Arts" class="w-full h-44 object-cover" />
+            <div class="p-5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded">National Gold</span>
+              <h4 class="font-bold text-slate-900 text-base mt-2">Taekwondo & Karate</h4>
+              <p class="text-xs text-slate-600 mt-1">Disciplined black-belt training program cultivating self-defense and mental focus.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: CULTURAL & ANNUAL DAY EVENTS -->
+    <section id="cultural" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-purple-800 tracking-widest uppercase bg-purple-100 px-3 py-1 rounded-full">Arts & Cultural Panorama</span>
+        <h2 class="font-crest text-3xl sm:text-4xl font-extrabold text-slate-950 mt-3">
+          Pratibha Sagara • Celebrating Heritage & Innovation
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          A vibrant tapestry of dance, theatrical drama, classical Carnatic and Hindustani music, debate symposiums, and fine arts exhibitions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Event 1: Annual Day -->
+        <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center gap-6">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=500&auto=format&fit=crop&q=80" alt="Annual Day" class="w-full sm:w-48 h-48 rounded-2xl object-cover shrink-0" />
+          <div>
+            <span class="text-xs font-bold text-purple-700 font-mono">November 28, 2026</span>
+            <h3 class="font-crest text-xl font-bold text-slate-950 mt-1">Pratibha Sagara 2026</h3>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">Theme: 'Echoes of Heritage, Horizons of Tomorrow'</p>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Featuring 800+ student performers, symphony orchestra, theatrical play on Karnataka's historic rulers, and classical Bharatanatyam recital.
+            </p>
+          </div>
+        </div>
+
+        <!-- Event 2: Science & Robotics Expo -->
+        <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center gap-6">
+          <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=500&auto=format&fit=crop&q=80" alt="Robotics Expo" class="w-full sm:w-48 h-48 rounded-2xl object-cover shrink-0" />
+          <div>
+            <span class="text-xs font-bold text-blue-700 font-mono">October 24, 2026</span>
+            <h3 class="font-crest text-xl font-bold text-slate-950 mt-1">Science & AI Innovation Expo</h3>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">Dr. APJ Abdul Kalam Innovation Centre</p>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Over 120 student inventions including solar autonomous rovers, smart prosthetic sensors, and organic hydroponic farming setups.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: PHOTO & VIDEO GALLERY (With Filter Tabs) -->
+    <section id="gallery" class="bg-slate-900 text-white py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="text-xs font-bold text-amber-400 font-mono uppercase tracking-widest">Visual Chronicle</span>
+            <h2 class="font-crest text-3xl sm:text-4xl font-extrabold mt-2">Campus Moments & Gallery</h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">Capturing the joy, focus, and camaraderie that define Jnana Sagara.</p>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-900 text-white" data-filter="all">All Photos</button>
+            <button class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white" data-filter="sports">Sports</button>
+            <button class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white" data-filter="cultural">Cultural</button>
+            <button class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white" data-filter="campus">Campus & Labs</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="gallery-item rounded-2xl overflow-hidden relative group" data-category="cultural">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&auto=format&fit=crop&q=80" alt="Cultural Fest" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+              <span class="text-xs font-bold text-white">Annual Cultural Showcase</span>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-2xl overflow-hidden relative group" data-category="sports">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&auto=format&fit=crop&q=80" alt="Athletic Track" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+              <span class="text-xs font-bold text-white">Track & Field Khelotsav</span>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-2xl overflow-hidden relative group" data-category="campus">
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&auto=format&fit=crop&q=80" alt="Science Lab" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+              <span class="text-xs font-bold text-white">Advanced Physics & AI Lab</span>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-2xl overflow-hidden relative group" data-category="sports">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&auto=format&fit=crop&q=80" alt="Basketball Court" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+              <span class="text-xs font-bold text-white">State Basketball Tournament</span>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-2xl overflow-hidden relative group" data-category="campus">
+            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=600&auto=format&fit=crop&q=80" alt="Digital Library" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+              <span class="text-xs font-bold text-white">Central Knowledge Library</span>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-2xl overflow-hidden relative group" data-category="cultural">
+            <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&auto=format&fit=crop&q=80" alt="Model UN" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+              <span class="text-xs font-bold text-white">JSMUN Youth Conference</span>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-2xl overflow-hidden relative group" data-category="sports">
+            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&auto=format&fit=crop&q=80" alt="Swimming Pool" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+              <span class="text-xs font-bold text-white">Olympic Swimming Meet</span>
+            </div>
+          </div>
+
+          <div class="gallery-item rounded-2xl overflow-hidden relative group" data-category="cultural">
+            <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&auto=format&fit=crop&q=80" alt="Rajyotsava" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+              <span class="text-xs font-bold text-white">Kannada Rajyotsava Celebrations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: NOTICE BOARD & CIRCULARS -->
+    <section id="circulars" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold text-blue-900 tracking-widest uppercase bg-blue-100 px-3 py-1 rounded-full">School Notices</span>
+          <h2 class="font-crest text-3xl font-extrabold text-slate-950 mt-2">Latest Circulars & Communications</h2>
+        </div>
+        <button data-action="open-portal" class="text-xs font-bold text-blue-900 hover:text-blue-700 flex items-center gap-1">
+          Open Full Academic Calendar →
+        </button>
+      </div>
+
+      <div id="public-circulars-container" class="space-y-4">
+        <!-- Rendered dynamically by js/app.js -->
+      </div>
+    </section>
+
+    <!-- SECTION: CONTACT & CAMPUS LOCATOR -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="p-8 sm:p-12 rounded-3xl bg-slate-900 text-white shadow-2xl relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span class="text-xs text-amber-400 font-mono font-bold uppercase tracking-widest">Connect with Us</span>
+            <h2 class="font-crest text-3xl font-bold mt-2">Plan a Campus Visit</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
+              We warmly invite prospective parents and students to experience our serene campus, interact with faculty, and witness classes in session.
+            </p>
+
+            <div class="mt-6 space-y-3 text-xs sm:text-sm text-slate-200">
+              <div class="flex items-start gap-3">
+                <span class="text-lg">📍</span>
+                <div>
+                  <strong class="text-white">Campus Address:</strong><br/>
+                  Jnana Sagara Knowledge Park, Vidyanagar, Bengaluru, Karnataka - 560064
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-lg">📞</span>
+                <div>
+                  <strong class="text-white">Helpline Numbers:</strong> +91 80 2846 1199 / +91 98450 12345
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-lg">✉️</span>
+                <div>
+                  <strong class="text-white">Office Email:</strong> info@jnanasagara.edu.in
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-lg">⏰</span>
+                <div>
+                  <strong class="text-white">Visiting Hours:</strong> Monday – Saturday: 08:30 AM – 04:00 PM
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Inquiry Card -->
+          <div class="p-6 rounded-2xl bg-white text-slate-800 shadow-xl">
+            <h3 class="font-bold text-slate-900 text-lg mb-1">Quick Campus Inquiry</h3>
+            <p class="text-xs text-slate-500 mb-4">Request a prospectus and personalized callback within 2 business hours.</p>
+            <form onsubmit="event.preventDefault(); App.showToast('Thank you! Our admission counselor will call you shortly.', 'success'); this.reset();" class="space-y-3">
+              <div>
+                <input type="text" required placeholder="Parent Name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <input type="tel" required placeholder="Mobile Number" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none" />
+                <select class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                  <option>Grade Interest</option>
+                  <option>Pre-Primary</option>
+                  <option>Primary (1-5)</option>
+                  <option>Middle (6-8)</option>
+                  <option>Secondary (9-10)</option>
+                  <option>Grade 11-12</option>
+                </select>
+              </div>
+              <div>
+                <textarea rows="2" placeholder="Any specific query or message" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-blue-600 focus:outline-none"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all">
+                Submit Inquiry
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: INTEGRATED SCHOOL ERP & MANAGEMENT PORTAL
+       Includes Student Attendance, Staff Attendance, Internal Marks,
+       CBSE Report Card Generator, Timetable, and Fees
+       ========================================================================= -->
+  <div id="view-school-portal" class="hidden min-h-screen bg-slate-100/60 pb-20">
+    
+    <!-- Portal Sub-Header Navigation Bar -->
+    <div class="bg-white border-b border-slate-200 sticky top-20 z-40 shadow-xs portal-tabs-nav no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3">
+          
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-blue-900 text-amber-400 font-crest font-black flex items-center justify-center text-sm shadow-xs">JS</span>
+            <div>
+              <h2 class="font-crest font-bold text-slate-900 text-base leading-none">Jnana Sagara School ERP</h2>
+              <span class="text-[10px] text-slate-500 font-mono">Academic Year 2026-27 • Administration Portal</span>
+            </div>
+          </div>
+
+          <!-- Navigation Pills -->
+          <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1 sm:pb-0 text-xs font-semibold">
+            <button class="portal-tab-btn tab-active px-3 py-2 rounded-lg transition-colors whitespace-nowrap" data-tab="attendance">
+              📅 Student Attendance
+            </button>
+            <button class="portal-tab-btn text-slate-500 hover:text-slate-900 px-3 py-2 rounded-lg transition-colors whitespace-nowrap" data-tab="staff">
+              👨‍🏫 Staff & Teachers
+            </button>
+            <button class="portal-tab-btn text-slate-500 hover:text-slate-900 px-3 py-2 rounded-lg transition-colors whitespace-nowrap" data-tab="marks">
+              📝 Internal Marks
+            </button>
+            <button class="portal-tab-btn text-slate-500 hover:text-slate-900 px-3 py-2 rounded-lg transition-colors whitespace-nowrap" data-tab="scorecard">
+              🏆 Score Card & Report
+            </button>
+            <button class="portal-tab-btn text-slate-500 hover:text-slate-900 px-3 py-2 rounded-lg transition-colors whitespace-nowrap" data-tab="timetable">
+              ⏰ Timetable
+            </button>
+            <button class="portal-tab-btn text-slate-500 hover:text-slate-900 px-3 py-2 rounded-lg transition-colors whitespace-nowrap" data-tab="fees">
+              💳 Fees & Slips
+            </button>
+          </div>
+
+          <!-- Exit to Public Website Button -->
+          <div class="flex items-center gap-2">
+            <button id="btn-reset-demo-data" title="Reset Demo Data" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-red-600 hover:bg-red-50 text-xs font-medium">
+              ↺ Reset Data
+            </button>
+            <button data-action="open-public" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5">
+              <span>← Back to Website</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Portal Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+
+      <!-- =====================================================================
+           PORTAL TAB 1: STUDENT ATTENDANCE MODULE
+           ===================================================================== -->
+      <div id="portal-tab-attendance" class="portal-tab-content space-y-6">
+        
+        <!-- Live Attendance Metrics Summary Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-xs text-slate-500 font-medium block">Total Students in Class</span>
+            <span id="stat-att-total" class="text-2xl font-black text-slate-900 font-mono mt-1 block">0</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-xs text-emerald-600 font-medium block">Present Today</span>
+            <span id="stat-att-present" class="text-2xl font-black text-emerald-600 font-mono mt-1 block">0</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-xs text-red-600 font-medium block">Absent Today</span>
+            <span id="stat-att-absent" class="text-2xl font-black text-red-600 font-mono mt-1 block">0</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-xs text-blue-600 font-medium block">Class Attendance Rate</span>
+            <span id="stat-att-rate" class="text-2xl font-black text-blue-900 font-mono mt-1 block">0%</span>
+          </div>
+        </div>
+
+        <!-- Filter & Control Toolbar -->
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Class Selector -->
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Select Class</label>
+              <select id="attendance-class-select" class="font-bold text-slate-800 text-sm bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                <option value="Class 10-A">Class 10-A (Board Class)</option>
+                <option value="Class 9-A">Class 9-A</option>
+                <option value="Class 8-A">Class 8-A</option>
+                <option value="Class 7-A">Class 7-A</option>
+                <option value="Class 6-A">Class 6-A</option>
+              </select>
+            </div>
+
+            <!-- Date Selector -->
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Attendance Date</label>
+              <input type="date" id="attendance-date-picker" value="2026-11-04" class="text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 focus:outline-none" />
+            </div>
+
+            <!-- Filter Status Buttons -->
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Status Filter</label>
+              <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-medium">
+                <button class="att-filter-btn px-2.5 py-1 rounded bg-blue-600 text-white font-bold" data-status="ALL">All</button>
+                <button class="att-filter-btn px-2.5 py-1 rounded text-slate-600" data-status="Present">Present</button>
+                <button class="att-filter-btn px-2.5 py-1 rounded text-slate-600" data-status="Absent">Absent</button>
+                <button class="att-filter-btn px-2.5 py-1 rounded text-slate-600" data-status="Late">Late</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-2 self-end md:self-center">
+            <input 
+              type="text" 
+              id="attendance-search-input" 
+              placeholder="Search student or roll #..." 
+              class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50 focus:outline-none w-44"
+            />
+            <button id="btn-mark-all-present" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-xs">
+              ✓ Mark All Present
+            </button>
+            <button id="btn-notify-absentees" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition-all shadow-xs">
+              📲 Notify Absentees
+            </button>
+            <button id="btn-export-attendance-csv" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all">
+              📥 Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Student Attendance Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50/80 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <tr>
+                  <th class="py-3 px-4 text-center w-12">Roll #</th>
+                  <th class="py-3 px-4">Student Details</th>
+                  <th class="py-3 px-4 hidden md:table-cell">Parent & Phone</th>
+                  <th class="py-3 px-4 text-center">Term Attendance %</th>
+                  <th class="py-3 px-4 text-center">Today's Status</th>
+                  <th class="py-3 px-4 text-right">Quick Toggle</th>
+                  <th class="py-3 px-4 text-center">Score Card</th>
+                </tr>
+              </thead>
+              <tbody id="student-attendance-tbody" class="divide-y divide-slate-100">
+                <!-- Rendered dynamically by js/attendance.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PORTAL TAB 2: STAFF & TEACHERS ATTENDANCE MODULE
+           ===================================================================== -->
+      <div id="portal-tab-staff" class="portal-tab-content hidden space-y-6">
+        
+        <!-- Summary Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-xs text-slate-500 font-medium block">Faculty & Staff Count</span>
+            <span id="stat-staff-total" class="text-2xl font-black text-slate-900 font-mono mt-1 block">0</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-xs text-emerald-600 font-medium block">Faculty Present Today</span>
+            <span id="stat-staff-present" class="text-2xl font-black text-emerald-600 font-mono mt-1 block">0</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs">
+            <span class="text-xs text-indigo-600 font-medium block">On Approved Leave</span>
+            <span id="stat-staff-leave" class="text-2xl font-black text-indigo-600 font-mono mt-1 block">0</span>
+          </div>
+        </div>
+
+        <!-- Filter & Department Toolbar -->
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Department:</label>
+            <select id="staff-dept-select" class="text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 focus:outline-none">
+              <option value="ALL">All Departments</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science (Phy/Chem/Bio)</option>
+              <option value="Languages">Languages (English/Kan/Hin)</option>
+              <option value="Social Studies">Social Studies</option>
+              <option value="Information Technology">Information Technology & AI</option>
+              <option value="Physical Education">Physical Education & Sports</option>
+            </select>
+          </div>
+          <div class="text-xs text-slate-500">
+            Biometric Gate Synchronized: <span class="font-mono font-bold text-slate-700">08:00 AM Active</span>
+          </div>
+        </div>
+
+        <!-- Automated Substitute Teacher Allocation Alert -->
+        <div id="substitute-alert-container">
+          <!-- Rendered dynamically if any teacher is on leave -->
+        </div>
+
+        <!-- Staff Cards Grid -->
+        <div id="staff-attendance-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered dynamically by js/attendance.js -->
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PORTAL TAB 3: INTERNAL MARKS ENTRY MODULE
+           ===================================================================== -->
+      <div id="portal-tab-marks" class="portal-tab-content hidden space-y-6">
+        
+        <!-- Controls Toolbar -->
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold text-blue-900 uppercase tracking-widest font-mono">Academic Assessment</span>
+              <h3 class="font-crest text-xl font-bold text-slate-900 mt-0.5">Internal Marks Entry Engine</h3>
+              <p id="marks-subject-header-info" class="text-xs text-slate-500 mt-1">
+                Select Class, Examination, and Subject to update marks.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Class Select -->
+              <div>
+                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Class</label>
+                <select id="marks-class-select" class="text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+                  <option value="Class 10-A">Class 10-A (Board Class)</option>
+                  <option value="Class 9-A">Class 9-A</option>
+                  <option value="Class 8-A">Class 8-A</option>
+                </select>
+              </div>
+
+              <!-- Exam Select -->
+              <div>
+                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Examination</label>
+                <select id="marks-exam-select" class="text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+                  <option value="Annual Examination">Annual Examination</option>
+                  <option value="Mid-Term (SA-1)">Mid-Term (SA-1)</option>
+                  <option value="Periodic Assessment 1">Periodic Assessment 1 (PA-1)</option>
+                  <option value="Periodic Assessment 2">Periodic Assessment 2 (PA-2)</option>
+                </select>
+              </div>
+
+              <!-- Subject Select -->
+              <div>
+                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Subject</label>
+                <select id="marks-subject-select" class="text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+                  <option value="MAT102">Mathematics</option>
+                  <option value="SCI103">Science (Phy/Chem/Bio)</option>
+                  <option value="ENG101">English Language & Lit</option>
+                  <option value="SOC104">Social Science</option>
+                  <option value="LAN105">Second Language (Kan/Hin)</option>
+                  <option value="COM106">Computer App & AI</option>
+                </select>
+              </div>
+
+              <div class="self-end">
+                <button id="btn-save-all-marks" class="px-5 py-2 rounded-lg bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-all">
+                  💾 Save All Marks
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Marks Entry Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <tr>
+                  <th class="py-3 px-4 text-center w-12">Roll #</th>
+                  <th class="py-3 px-4">Student</th>
+                  <th class="py-3 px-4 text-center">Theory Marks</th>
+                  <th class="py-3 px-4 text-center">Internal Assess (IA)</th>
+                  <th class="py-3 px-4 text-center">Total Obtained</th>
+                  <th class="py-3 px-4 text-center">Calculated Grade</th>
+                  <th class="py-3 px-4 text-center">Report Card</th>
+                </tr>
+              </thead>
+              <tbody id="marks-entry-tbody" class="divide-y divide-slate-100">
+                <!-- Rendered dynamically by js/marks.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PORTAL TAB 4: SCORE CARD & OFFICIAL REPORT CARD GENERATOR
+           ===================================================================== -->
+      <div id="portal-tab-scorecard" class="portal-tab-content hidden space-y-6">
+        
+        <!-- Score Card Action Toolbar -->
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Choose Student</label>
+              <select id="report-student-select" class="text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 focus:outline-none min-w-[240px]">
+                <!-- Options populated dynamically -->
+              </select>
+            </div>
+
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Report Term</label>
+              <select id="report-exam-select" class="text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 focus:outline-none">
+                <option value="Annual Examination">Annual Examination (Final)</option>
+                <option value="Mid-Term (SA-1)">Mid-Term (SA-1)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Print / Download PDF Button -->
+          <div class="flex items-center gap-2">
+            <button onclick="ReportCardModule.printScoreCard()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white font-extrabold text-xs shadow-md transition-all flex items-center gap-2">
+              <span>🖨️ Print Score Card / Save PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Render Target for Official Report Card -->
+        <div id="report-card-render-target" class="max-w-4xl mx-auto">
+          <!-- Rendered dynamically by js/reportcard.js -->
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PORTAL TAB 5: CLASS TIMETABLE & SCHEDULE
+           ===================================================================== -->
+      <div id="portal-tab-timetable" class="portal-tab-content hidden space-y-6">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="text-xs font-bold text-blue-900 uppercase tracking-widest font-mono">Academic Schedule</span>
+              <h3 class="font-crest text-xl font-bold text-slate-900 mt-0.5">Master Timetable (Class 10-A)</h3>
+              <p class="text-xs text-slate-500">8 Periods Daily • Assembly 08:15 AM • Bell Duration: 45 Mins</p>
+            </div>
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
+              🖨️ Print Timetable
+            </button>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-blue-950 text-white text-xs font-bold uppercase tracking-wider">
+                <tr>
+                  <th class="py-3 px-4">Period / Time</th>
+                  <th class="py-3 px-4">Monday</th>
+                  <th class="py-3 px-4">Tuesday</th>
+                  <th class="py-3 px-4">Wednesday</th>
+                  <th class="py-3 px-4">Thursday</th>
+                  <th class="py-3 px-4">Friday</th>
+                  <th class="py-3 px-4">Saturday</th>
+                </tr>
+              </thead>
+              <tbody id="timetable-tbody" class="divide-y divide-slate-100">
+                <!-- Rendered dynamically by js/app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PORTAL TAB 6: FEES MANAGEMENT & SLIPS
+           ===================================================================== -->
+      <div id="portal-tab-fees" class="portal-tab-content hidden space-y-6">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="text-xs font-bold text-emerald-800 uppercase tracking-widest font-mono">Accounts & Dues</span>
+              <h3 class="font-crest text-xl font-bold text-slate-900 mt-0.5">Student Fee Ledger & Receipts</h3>
+              <p class="text-xs text-slate-500">View payment records and generate instant digital receipt slips.</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <tr>
+                  <th class="py-3 px-4">Student ID</th>
+                  <th class="py-3 px-4">Student Name</th>
+                  <th class="py-3 px-4">Class</th>
+                  <th class="py-3 px-4">Annual Composite Fee</th>
+                  <th class="py-3 px-4">Payment Status</th>
+                  <th class="py-3 px-4 text-right">Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="fee-overview-tbody" class="divide-y divide-slate-100">
+                <!-- Rendered dynamically by js/app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       GLOBAL FOOTER
+       ========================================================================= -->
+  <footer class="bg-slate-950 text-white pt-16 pb-12 border-t border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        
+        <!-- Col 1: School Identity -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 font-crest font-black flex items-center justify-center text-lg">
+              JS
+            </div>
+            <div>
+              <h3 class="font-crest font-bold text-base leading-none">Jnana Sagara</h3>
+              <span class="text-[10px] text-amber-400 font-mono">International School</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Affiliated to CBSE, New Delhi. Dedicated to cultivating compassionate, disciplined, and intellectually visionary leaders.
+          </p>
+          <p class="text-xs text-slate-500 font-mono">
+            Affiliation No: 1930482 • School Code: 41290
+          </p>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-amber-400 text-xs uppercase tracking-wider">Quick Navigation</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#about" class="hover:text-white transition-colors">About Our Vision</a></li>
+            <li><a href="#academics" class="hover:text-white transition-colors">Curriculum & Streams</a></li>
+            <li><a href="#admissions" class="hover:text-white transition-colors">Admissions 2026-27</a></li>
+            <li><a href="#sports" class="hover:text-white transition-colors">Sports Khelotsav & Houses</a></li>
+            <li><a href="#cultural" class="hover:text-white transition-colors">Cultural Extravaganza</a></li>
+            <li><a href="#circulars" class="hover:text-white transition-colors">Circulars & Announcements</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Portal Features -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-amber-400 text-xs uppercase tracking-wider">School ERP Modules</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button data-action="open-portal" class="hover:text-white text-left">Daily Student Attendance</button></li>
+            <li><button data-action="open-portal" class="hover:text-white text-left">Faculty & Staff Register</button></li>
+            <li><button data-action="open-portal" class="hover:text-white text-left">Internal Assessment & Marks</button></li>
+            <li><button data-action="open-portal" class="hover:text-white text-left">CBSE Report Card Generator</button></li>
+            <li><button data-action="open-portal" class="hover:text-white text-left">Master Class Timetable</button></li>
+            <li><button data-action="open-portal" class="hover:text-white text-left">Online Fee Receipts</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Office -->
+        <div class="space-y-3 text-xs text-slate-400">
+          <h4 class="font-bold text-amber-400 text-xs uppercase tracking-wider">Campus Desk</h4>
+          <p class="leading-relaxed">
+            Jnana Sagara Knowledge Park, Vidyanagar, Bengaluru, Karnataka - 560064
+          </p>
+          <p>
+            <strong class="text-white">Phone:</strong> +91 80 2846 1199<br/>
+            <strong class="text-white">Admissions:</strong> +91 98450 12345<br/>
+            <strong class="text-white">Email:</strong> admissions@jnanasagara.edu.in
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Jnana Sagara International School. All Rights Reserved.</p>
+        <p class="font-serif italic text-slate-400">"Jnanam Paramam Balam • Knowledge is the Supreme Strength"</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL 1: ADMISSION APPLICATION CONFIRMATION DIALOG
+       ========================================================================= -->
+  <div id="modal-admission-success" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl relative animate-scale">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+        ✓
+      </div>
+      <h3 class="font-crest text-2xl font-bold text-slate-900">Application Submitted!</h3>
+      <p class="text-xs text-slate-500 mt-1">Your admission inquiry has been registered in the official ledger.</p>
+
+      <div class="my-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-2">
+        <div class="flex justify-between">
+          <span class="text-slate-400 font-medium">Application Ref ID:</span>
+          <span id="admission-ref-number" class="font-mono font-bold text-blue-900 text-sm">JS-ADM-2026-XXXX</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400 font-medium">Candidate Name:</span>
+          <span id="admission-confirm-name" class="font-bold text-slate-800">Student Name</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400 font-medium">Grade Applied:</span>
+          <span id="admission-confirm-grade" class="font-bold text-emerald-700">Grade</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400 font-medium">Status:</span>
+          <span class="font-bold text-amber-700">Assessment Scheduled</span>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-500 mb-6">
+        An SMS confirmation with reporting instructions has been dispatched to the registered mobile number.
+      </p>
+
+      <div class="flex gap-3">
+        <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">
+          Print Receipt Slip
+        </button>
+        <button onclick="document.getElementById('modal-admission-success').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: NOTIFY ABSENTEES BROADCAST PREVIEW
+       ========================================================================= -->
+  <div id="modal-notify-absentees" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📲</span>
+          <h3 class="font-bold text-slate-900 text-lg">Broadcast Absentee Notice</h3>
+        </div>
+        <button onclick="document.getElementById('modal-notify-absentees').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600 mb-4">
+        The following parents will receive an automated SMS & WhatsApp notification regarding their ward's absence today:
+      </p>
+
+      <div id="absentee-list-container" class="space-y-2 max-h-52 overflow-y-auto mb-4 pr-1">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Preview of SMS Message -->
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs mb-6">
+        <span class="text-slate-400 block font-semibold text-[10px] uppercase">Message Preview:</span>
+        <p class="text-slate-700 italic mt-1 font-mono text-[11px]">
+          "Dear Parent, this is to inform you that your ward was marked ABSENT at Jnana Sagara School today (2026-11-04). Please contact the class teacher or submit a leave note on the ERP portal."
+        </p>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="document.getElementById('modal-notify-absentees').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">
+          Cancel
+        </button>
+        <button onclick="AttendanceModule.sendAbsenteeBroadcast()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow-md">
+          Send SMS Broadcast
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div id="toast-container" class="no-print"></div>
+
+  <!-- Unified Application Script -->
+  <script src="app.bundle.js"></script>
+
+  <script>
+    // Initialize Lucide icons if available
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

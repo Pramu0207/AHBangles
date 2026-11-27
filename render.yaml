@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ahbangles-store
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: kpramod0207@gmail.com
+      - key: ADMIN_PASSWORD
+        value: pramuharshu@123
+      - key: BUSINESS_WHATSAPP
+        value: "+918618836558"
+      - key: BUSINESS_NAME
+        value: "AHBangles"
+      - key: OWNER_NAME
+        value: "Sindhu Arun"
