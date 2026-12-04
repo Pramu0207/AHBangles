@@ -1241,7 +1241,7 @@ function AHBanglesApp() {
 
                         <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-gold-400/60 shadow-lg shrink-0 group-hover:scale-105 transition-transform duration-300">
                           <img
-                            src={cat.image || (cat.id === 'kundan' ? '/assets/ruby_black_set.jpg' : '/assets/silk_thumb.jpg')}
+                            src={cat.image || (cat.id === 'kundan' ? '/assets/ruby_black_set.jpg' : '/assets/uploads/bangle-1795495674301-782644.jpeg')}
                             alt={cat.name}
                             className="w-full h-full object-cover"
                           />
@@ -1692,7 +1692,7 @@ function AHBanglesApp() {
                   <div>
                     <div className="relative aspect-video sm:aspect-[16/10] rounded-2xl overflow-hidden mb-6 border border-rose-100 shadow-inner">
                       <img
-                        src={cat.image || (cat.id === 'kundan' ? '/assets/ruby_black_set.jpg' : '/assets/silk_thumb.jpg')}
+                        src={cat.image || (cat.id === 'kundan' ? '/assets/ruby_black_set.jpg' : '/assets/uploads/bangle-1795495674301-782644.jpeg')}
                         alt={cat.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                       />
